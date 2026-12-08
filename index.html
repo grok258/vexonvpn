@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d0c">
+<title>VEXON VPN</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#080d0c;--panel:#101917;--panel2:#14211d;--line:#20372f;--green:#29e58d;--muted:#8da49a;--white:#f2faf6}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#16402e 0%,#080d0c 55%);color:var(--white);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.app{max-width:520px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.brand{font-size:23px;font-weight:900;letter-spacing:3px}.brand span{color:var(--green)}.status{font-size:11px;color:var(--green);border:1px solid #23694b;border-radius:99px;padding:6px 10px;letter-spacing:1px}
+.hello{color:var(--muted);font-size:13px}.hero{margin:18px 0 20px;padding:23px 20px;background:linear-gradient(145deg,#14251f,#0e1714);border:1px solid var(--line);border-radius:24px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #286c4e;border-radius:50%;right:-65px;top:-75px;box-shadow:0 0 0 18px #1c6b4312,0 0 0 38px #1c6b430a}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--green);font-weight:800}.hero h1{font-size:27px;line-height:1.15;margin:10px 0 8px;max-width:260px}.hero p{margin:0;color:var(--muted);font-size:13px;max-width:250px}.section-title{font-size:16px;font-weight:800;margin:24px 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;min-height:100px}.tile .ico{font-size:20px;margin-bottom:9px}.tile b{display:block;font-size:13px}.tile small{color:var(--muted);font-size:11px}.plans{display:grid;gap:9px}.plan{display:flex;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}.plan strong{font-size:14px}.plan small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.price{color:var(--green);font-weight:800}.button{border:0;border-radius:14px;background:var(--green);color:#062015;font-weight:900;padding:15px;width:100%;font-size:14px;margin-top:15px;cursor:pointer}.secondary{background:#14231d;color:var(--white);border:1px solid var(--line)}.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:22px}.nav button{background:transparent;color:var(--muted);border:1px solid transparent;padding:10px 2px;border-radius:12px;font-size:10px}.nav button.active{background:#153126;color:var(--green);border-color:#24553f}.view{display:none}.view.active{display:block}.notice{font-size:11px;color:var(--muted);text-align:center;margin:15px 5px 0}.empty{padding:22px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:16px;font-size:13px}
+</style></head>
+<body><main class="app">
+<header><div class="brand">VEXON<span>.</span></div><div class="status">● SYSTEM ONLINE</div></header>
+<section id="home" class="view active">
+<div class="hello" id="greeting">Добро пожаловать</div>
+<div class="hero"><div class="eyebrow">YOUR PRIVATE CONNECTION</div><h1>Твой интернет.<br>Твои правила.</h1><p>Управляй подпиской и устройствами в одном месте.</p></div>
+<div class="section-title">Быстрый доступ</div>
+<div class="grid">
+<div class="tile" onclick="show('devices')"><div class="ico">⌁</div><b>Мои устройства</b><small>Управление подключениями</small></div>
+<div class="tile" onclick="show('plans')"><div class="ico">◈</div><b>Подписка</b><small>Выбрать тариф</small></div>
+<div class="tile" onclick="show('referral')"><div class="ico">↗</div><b>Пригласить друга</b><small>Реферальная программа</small></div>
+<div class="tile" onclick="show('support')"><div class="ico">✳</div><b>Поддержка</b><small>Помощь и вопросы</small></div>
+</div><div class="section-title">Текущий статус</div><div class="empty" id="subStatus">У тебя пока нет активной подписки.<br>Выбери тариф, чтобы начать.</div>
+</section>
+<section id="plans" class="view"><div class="section-title">Выбери подписку</div><p class="hello">Выбери подходящий период. Цены будут установлены после расчёта расходов сервера.</p><div class="plans">
+<div class="plan"><div><strong>1 месяц</strong><small>Гибкая оплата</small></div><div class="price">Цена скоро</div></div>
+<div class="plan"><div><strong>3 месяца</strong><small>Средний период</small></div><div class="price">Цена скоро</div></div>
+<div class="plan"><div><strong>12 месяцев</strong><small>Годовой доступ</small></div><div class="price">Цена скоро</div></div>
+</div><button class="button" onclick="alert('Оплата подключается после настройки платёжного провайдера.')">Выбрать тариф</button><p class="notice">Покупка пока отключена в тестовой версии.</p></section>
+<section id="devices" class="view"><div class="section-title">Мои устройства</div><div class="empty">Подключённых устройств пока нет.<br>После запуска VPN здесь появится управление устройствами.</div></section>
+<section id="history" class="view"><div class="section-title">История подписок</div><div class="empty">История пока пуста.</div></section>
+<section id="referral" class="view"><div class="section-title">Реферальная программа</div><div class="hero"><div class="eyebrow">INVITE & EARN</div><h1>Приглашай друзей</h1><p>Персональная ссылка появится после подключения Telegram-бота.</p></div><button class="button secondary" onclick="alert('Реферальная ссылка будет создана после подключения бота.')">Моя ссылка</button></section>
+<section id="support" class="view"><div class="section-title">Поддержка</div><div class="empty">Нужна помощь? Напиши в поддержку VEXON — контакт будет добавлен перед запуском.</div></section>
+<section id="promo" class="view"><div class="section-title">Промокод</div><input id="promoCode" placeholder="Введи промокод" style="width:100%;padding:15px;border-radius:13px;border:1px solid var(--line);background:var(--panel);color:white"><button class="button" onclick="alert('Проверка промокодов станет доступна после подключения сервера.')">Применить</button></section>
+<nav class="nav">
+<button class="active" data-view="home" onclick="show('home',this)">⌂<br>Главная</button>
+<button data-view="plans" onclick="show('plans',this)">◈<br>Тарифы</button>
+<button data-view="history" onclick="show('history',this)">◷<br>История</button>
+<button data-view="support" onclick="show('support',this)">✳<br>Помощь</button>
+</nav><p class="notice">VEXON VPN · Тестовый интерфейс</p>
+</main><script>
+const tg=window.Telegram?.WebApp; if(tg){tg.ready();tg.expand();const u=tg.initDataUnsafe?.user;if(u?.first_name)document.getElementById('greeting').textContent='Привет, '+u.first_name}
+function show(id,btn){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id)?.classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');else document.querySelector('[data-view="'+id+'"]')?.classList.add('active')}
+</script></body></html>
